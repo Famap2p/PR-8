@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каскад</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead"><h1>Каскад</h1><p>Соберите плитку 2048, объединяя одинаковые числа.</p></header>
+    <div class="workspace">
+      <aside>
+    <dl class="stats">
+      <div class="stat score-stat"><dt>Счёт</dt><dd id="score">0</dd><span id="gain" aria-hidden="true" hidden></span></div>
+      <div class="stat record-stat"><dt>Рекорд</dt><dd id="best">0</dd></div>
+    </dl>
+    <div class="actions">
+      <button id="restart" class="primary" type="button">Новая игра</button>
+      <button id="undo" class="secondary" type="button" disabled>Отменить ход (0)</button>
+    </div>
+    <section class="objective">
+      <h2>Ряд из трёх</h2><p>Соберите в одном ряду три плитки номиналом 16 или выше.</p>
+      
+      <strong id="objective" aria-live="polite"></strong>
+    </section><p class="help" id="controls">Стрелки / WASD · Свайп · Ctrl+Z</p></aside>
+      
+    <div id="board" tabindex="0" role="group" aria-label="Игровое поле">
+      <section id="overlay" role="dialog" aria-modal="true" aria-labelledby="outcome" hidden>
+        <h2 id="outcome"></h2>
+        <p id="result"></p>
+        <div class="overlay-actions">
+          <button id="continue" class="primary" type="button">Продолжить игру</button>
+          <button id="undo-lost" class="secondary" type="button">Отменить последний ход</button>
+          <button id="retry" class="secondary" type="button"></button>
+        </div>
+      </section>
+    </div>
+    </div>
+  </main>
+</body>
+</html>
